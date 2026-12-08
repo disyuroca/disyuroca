@@ -1725,10 +1725,8 @@ a {
     .nav-container { padding: 0 1.25rem; }
     .logo-img { height: 42px; }
 
-    .page { padding: calc(var(--nav-height) + 2rem) 1.25rem 4rem; }
+    .page { padding: calc(var(--nav-height) + 1.5rem) 1.25rem 4rem; }
     .page h2 { font-size: 1.85rem; }
-    .hero h1 { font-size: 2.25rem; }
-    .hero-img-frame img { max-height: 460px; }
 
     .badge-experience {
         font-size: 0.78rem;
@@ -1739,7 +1737,17 @@ a {
     }
     .badge-experience span {
         font-size: 0.68rem;
-        padding: 0.2rem 0.55rem;
+        padding: 0.22rem 0.6rem;
+    }
+
+    .hero {
+        padding: 0 0 2.5rem 0;
+        gap: 2rem;
+    }
+    .hero h1 { font-size: 2.25rem; }
+    .hero p {
+        font-size: 0.98rem;
+        margin-bottom: 1.5rem;
     }
     .hero-buttons {
         flex-direction: column;
@@ -1748,6 +1756,19 @@ a {
     .hero-buttons .btn {
         width: 100%;
         justify-content: center;
+    }
+    .hero-img-frame img { max-height: 460px; }
+    .hero-floating-badge {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 0.85rem 1rem;
+    }
+
+    .floating-whatsapp {
+        width: 52px;
+        height: 52px;
+        bottom: 18px;
+        right: 18px;
     }
 
     .features { grid-template-columns: 1fr; }
@@ -1779,44 +1800,38 @@ html.scroll-anim-ready .page {
     animation: none;
 }
 
-html.scroll-anim-ready .scroll-reveal:not(.reveal-done) {
+html.scroll-anim-ready .scroll-reveal:not(.is-visible):not(.reveal-done) {
     opacity: 0;
-    transform: translate3d(0, 42px, 0);
+    transform: translate3d(0, 28px, 0);
+    will-change: opacity, transform;
 }
 
-html.scroll-anim-ready .scroll-reveal[data-reveal="left"]:not(.reveal-done) {
-    transform: translate3d(-44px, 0, 0);
+html.scroll-anim-ready .scroll-reveal[data-reveal="left"]:not(.is-visible):not(.reveal-done) {
+    transform: translate3d(-30px, 0, 0);
 }
 
-html.scroll-anim-ready .scroll-reveal[data-reveal="right"]:not(.reveal-done) {
-    transform: translate3d(44px, 0, 0);
+html.scroll-anim-ready .scroll-reveal[data-reveal="right"]:not(.is-visible):not(.reveal-done) {
+    transform: translate3d(30px, 0, 0);
 }
 
-html.scroll-anim-ready .scroll-reveal[data-reveal="zoom"]:not(.reveal-done) {
-    transform: translate3d(0, 28px, 0) scale(0.95);
+html.scroll-anim-ready .scroll-reveal[data-reveal="zoom"]:not(.is-visible):not(.reveal-done) {
+    transform: translate3d(0, 20px, 0) scale(0.96);
 }
 
 @media (max-width: 768px) {
     html.scroll-anim-ready .scroll-reveal:not(.is-visible):not(.reveal-done),
     html.scroll-anim-ready .scroll-reveal[data-reveal="left"]:not(.is-visible):not(.reveal-done),
     html.scroll-anim-ready .scroll-reveal[data-reveal="right"]:not(.is-visible):not(.reveal-done) {
-        transform: translate3d(0, 32px, 0);
+        transform: translate3d(0, 20px, 0);
     }
 }
 
 html.scroll-anim-ready .scroll-reveal.is-visible:not(.reveal-done) {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    will-change: opacity, transform;
     transition:
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-}
-
-@media (max-width: 768px) {
-    html.scroll-anim-ready .scroll-reveal.is-visible:not(.reveal-done) {
-        transition-delay: 0ms;
-    }
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
