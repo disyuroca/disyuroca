@@ -252,10 +252,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (el.classList.contains('is-visible')) return;
                 el.classList.add('is-visible');
 
-                const delayMs = parseInt(el.dataset.revealDelayMs || '0', 10) || 0;
+                const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+                const delayMs = isMobile ? 0 : (parseInt(el.dataset.revealDelayMs || '0', 10) || 0);
                 const fallbackTimer = window.setTimeout(function() {
                     finishReveal(el);
-                }, 1250 + delayMs);
+                }, 950 + delayMs);
 
                 el.addEventListener('transitionend', function onEnd(event) {
                     if (event.target !== el) return;

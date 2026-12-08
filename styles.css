@@ -1782,7 +1782,6 @@ html.scroll-anim-ready .page {
 html.scroll-anim-ready .scroll-reveal:not(.reveal-done) {
     opacity: 0;
     transform: translate3d(0, 42px, 0);
-    will-change: opacity, transform;
 }
 
 html.scroll-anim-ready .scroll-reveal[data-reveal="left"]:not(.reveal-done) {
@@ -1797,19 +1796,26 @@ html.scroll-anim-ready .scroll-reveal[data-reveal="zoom"]:not(.reveal-done) {
     transform: translate3d(0, 28px, 0) scale(0.95);
 }
 
+@media (max-width: 768px) {
+    html.scroll-anim-ready .scroll-reveal:not(.is-visible):not(.reveal-done),
+    html.scroll-anim-ready .scroll-reveal[data-reveal="left"]:not(.is-visible):not(.reveal-done),
+    html.scroll-anim-ready .scroll-reveal[data-reveal="right"]:not(.is-visible):not(.reveal-done) {
+        transform: translate3d(0, 32px, 0);
+    }
+}
+
 html.scroll-anim-ready .scroll-reveal.is-visible:not(.reveal-done) {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+    will-change: opacity, transform;
     transition:
-        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 @media (max-width: 768px) {
-    html.scroll-anim-ready .scroll-reveal:not(.reveal-done),
-    html.scroll-anim-ready .scroll-reveal[data-reveal="left"]:not(.reveal-done),
-    html.scroll-anim-ready .scroll-reveal[data-reveal="right"]:not(.reveal-done) {
-        transform: translate3d(0, 32px, 0);
+    html.scroll-anim-ready .scroll-reveal.is-visible:not(.reveal-done) {
+        transition-delay: 0ms;
     }
 }
 
