@@ -396,6 +396,8 @@ a {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .hero {
@@ -1727,6 +1729,26 @@ a {
     .page h2 { font-size: 1.85rem; }
     .hero h1 { font-size: 2.25rem; }
     .hero-img-frame img { max-height: 460px; }
+
+    .badge-experience {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+        gap: 0.5rem;
+        line-height: 1.3;
+        max-width: 100%;
+    }
+    .badge-experience span {
+        font-size: 0.68rem;
+        padding: 0.2rem 0.55rem;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
 
     .features { grid-template-columns: 1fr; }
     .sectors-grid { grid-template-columns: 1fr; }
