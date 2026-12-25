@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
     <title>Catálogo de Productos | Disyuroca C.A.</title>
     <meta name="description" content="Catálogo completo de productos químicos e industriales: solventes dieléctricos, desengrasantes, anticorrosivos, descarbonizantes y desinfectantes.">
+    <link rel="canonical" href="https://disyuroca.com/productos.html">
     <link rel="icon" type="image/png" href="images/favicon.png" />
 
     <!-- Google Fonts -->
@@ -13,9 +16,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://disyuroca.com/productos.html" />
     <meta property="og:title" content="Catálogo de Productos | Disyuroca C.A." />
     <meta property="og:description" content="Explora nuestras 8 líneas de productos químicos industriales en presentaciones de 20L, 60L y 208L." />
-    <meta property="og:image" content="images/logo-rif.png" />
+    <meta property="og:image" content="https://disyuroca.com/images/logo-rif.png" />
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -30,7 +34,7 @@
     <nav class="site-nav">
         <div class="nav-container">
             <a href="index.html" class="logo-container" aria-label="Disyuroca C.A. Inicio">
-                <img src="images/logo-transparent.png" alt="Disyuroca C.A. Logo" class="logo-img">
+                <img src="images/logo-transparent.webp" alt="Disyuroca C.A. Logo" class="logo-img" width="520" height="172">
             </a>
 
             <ul class="nav-links">
@@ -63,8 +67,8 @@
         <a href="nosotros.html" class="mobile-link">Nosotros</a>
         <a href="contacto.html" class="mobile-link">Contacto</a>
         <div class="mobile-menu-actions">
-            <a href="contacto.html" class="btn btn-sm" style="flex: 1;">Cotizar</a>
-            <a href="https://wa.me/584244413370?text=Hola,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20sus%20productos." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="flex: 1;">WhatsApp</a>
+            <a href="contacto.html" class="btn btn-sm">Cotizar</a>
+            <a href="https://wa.me/584244413370?text=Hola,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20sus%20productos." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp</a>
         </div>
     </div>
 
@@ -72,13 +76,13 @@
     <main class="page">
         <div class="section-header">
             <span class="section-eyebrow">Portafolio Químico Industrial</span>
-            <h2>Nuestro Catálogo de Distribución</h2>
+            <h1>Nuestro Catálogo de Distribución</h1>
             <p class="page-subtitle">Explora nuestras 8 líneas de soluciones químicas avanzadas para operaciones industriales y mantenimiento comercial.</p>
         </div>
 
         <div class="banner-info">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-            <span>Todos nuestros productos están disponibles en formatos de <strong>20L</strong>, <strong>60L</strong> y <strong>208L</strong>. <a href="#presentaciones" style="color: var(--primary); font-weight: 700;">Ver presentaciones ↓</a></span>
+            <span>Todos nuestros productos están disponibles en formatos de <strong>20L</strong>, <strong>60L</strong> y <strong>208L</strong>. <a href="#presentaciones" class="banner-info-link">Ver presentaciones ↓</a></span>
         </div>
 
         <!-- BUSCADOR Y FILTROS -->
@@ -105,15 +109,15 @@
         </section>
 
         <div class="no-results-box" id="noResultsBox">
-            <p style="font-weight: 700; color: var(--text-dark); margin-bottom: 0.4rem;">No encontramos productos con ese término.</p>
-            <p style="font-size: 0.9rem;">Intenta con otra palabra clave o contáctanos: formulamos productos químicos a la medida.</p>
+            <p class="no-results-title">No encontramos productos con ese término.</p>
+            <p class="no-results-hint">Intenta con otra palabra clave o contáctanos: formulamos productos químicos a la medida.</p>
         </div>
 
         <div class="grid" id="catalogGrid">
             <!-- 1. Solventes Dieléctricos -->
             <article class="product-card" data-category="dielectricos">
                 <div class="product-img">
-                    <img src="images/dielctrico.png" alt="Solventes Dieléctricos" loading="lazy">
+                    <img src="images/dielctrico.webp" alt="Solventes Dieléctricos" width="800" height="800" loading="lazy" decoding="async">
                     <span class="product-count-badge">6 productos</span>
                 </div>
                 <div class="product-info">
@@ -151,7 +155,7 @@
             <!-- 2. Desengrasantes y Detergentes -->
             <article class="product-card" data-category="desengrasantes">
                 <div class="product-img">
-                    <img src="images/desengrasante.png" alt="Desengrasantes y Detergentes" loading="lazy">
+                    <img src="images/desengrasante.webp" alt="Desengrasantes y Detergentes" width="800" height="800" loading="lazy" decoding="async">
                     <span class="product-count-badge">12 productos</span>
                 </div>
                 <div class="product-info">
@@ -195,7 +199,7 @@
             <!-- 3. Jabones para las Manos -->
             <article class="product-card" data-category="jabones">
                 <div class="product-img">
-                    <img src="images/jabon.png" alt="Jabones para las Manos" loading="lazy">
+                    <img src="images/jabon.webp" alt="Jabones para las Manos" width="800" height="800" loading="lazy" decoding="async">
                     <span class="product-count-badge">2 productos</span>
                 </div>
                 <div class="product-info">
@@ -229,7 +233,7 @@
             <!-- 4. Anticorrosivos y Desoxidantes -->
             <article class="product-card" data-category="anticorrosivos">
                 <div class="product-img">
-                    <img src="images/desoxidante.png" alt="Anticorrosivos y Desoxidantes" loading="lazy">
+                    <img src="images/desoxidante.webp" alt="Anticorrosivos y Desoxidantes" width="800" height="447" loading="lazy" decoding="async">
                     <span class="product-count-badge">2 productos</span>
                 </div>
                 <div class="product-info">
@@ -263,7 +267,7 @@
             <!-- 5. Descarbonizantes y Desincrustantes -->
             <article class="product-card" data-category="descarbonizantes">
                 <div class="product-img">
-                    <img src="images/descarbonizante.png" alt="Descarbonizantes y Desincrustantes" loading="lazy">
+                    <img src="images/descarbonizante.webp" alt="Descarbonizantes y Desincrustantes" width="800" height="447" loading="lazy" decoding="async">
                     <span class="product-count-badge">3 productos</span>
                 </div>
                 <div class="product-info">
@@ -298,7 +302,7 @@
             <!-- 6. Desinfectantes e Inhibidores -->
             <article class="product-card" data-category="desinfectantes">
                 <div class="product-img">
-                    <img src="images/desinfectante.png" alt="Desinfectantes e Inhibidores" loading="lazy">
+                    <img src="images/desinfectante.webp" alt="Desinfectantes e Inhibidores" width="800" height="447" loading="lazy" decoding="async">
                     <span class="product-count-badge">8 productos</span>
                 </div>
                 <div class="product-info">
@@ -338,7 +342,7 @@
             <!-- 7. Productos Especiales -->
             <article class="product-card" data-category="especiales">
                 <div class="product-img">
-                    <img src="images/succedente.png" alt="Productos Especiales" loading="lazy">
+                    <img src="images/succedente.webp" alt="Productos Especiales" width="800" height="732" loading="lazy" decoding="async">
                     <span class="product-count-badge">11 productos</span>
                 </div>
                 <div class="product-info">
@@ -381,7 +385,7 @@
             <!-- 8. Ceras, Selladores y Removedores -->
             <article class="product-card" data-category="ceras">
                 <div class="product-img">
-                    <img src="images/ceras.png" alt="Ceras, Selladores y Removedores" loading="lazy">
+                    <img src="images/ceras.webp" alt="Ceras, Selladores y Removedores" width="800" height="436" loading="lazy" decoding="async">
                     <span class="product-count-badge">3 productos</span>
                 </div>
                 <div class="product-info">
@@ -423,21 +427,21 @@
             <div class="packaging-grid">
                 <div class="packaging-card">
                     <div class="packaging-img-wrapper">
-                        <img src="images/20l.png" alt="Envase de 20 Litros" loading="lazy">
+                        <img src="images/20l.webp" alt="Envase de 20 Litros" width="450" height="600" loading="lazy" decoding="async">
                     </div>
                     <span class="packaging-badge">20 Litros</span>
                     <span class="packaging-desc">Cuñete / Paila Industrial</span>
                 </div>
                 <div class="packaging-card">
                     <div class="packaging-img-wrapper">
-                        <img src="images/60l.png" alt="Envase de 60 Litros" loading="lazy">
+                        <img src="images/60l.webp" alt="Envase de 60 Litros" width="498" height="600" loading="lazy" decoding="async">
                     </div>
                     <span class="packaging-badge">60 Litros</span>
                     <span class="packaging-desc">Tambor Mediano</span>
                 </div>
                 <div class="packaging-card">
                     <div class="packaging-img-wrapper">
-                        <img src="images/208l.png" alt="Envase de 208 Litros" loading="lazy">
+                        <img src="images/208l.webp" alt="Envase de 208 Litros" width="450" height="600" loading="lazy" decoding="async">
                     </div>
                     <span class="packaging-badge">208 Litros</span>
                     <span class="packaging-desc">Tambor Industrial Grande</span>
@@ -451,7 +455,7 @@
         <div class="footer-container">
             <div class="footer-col">
                 <div class="footer-brand-logo">
-                    <img src="images/logo-rif.png" alt="Disyuroca C.A. RIF J-29872911-2">
+                    <img src="images/logo-rif.webp" alt="Disyuroca C.A. RIF J-29872911-2" width="720" height="378" loading="lazy" decoding="async">
                 </div>
                 <p class="footer-slogan"><em>Mantener es importante y Disyuroca C.A. es su opción inteligente.</em> Fabricantes y distribuidores de soluciones químicas industriales en Venezuela desde 2010.</p>
                 <span class="footer-rif">RIF J - 29872911 - 2</span>

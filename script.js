@@ -6,6 +6,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const mobileMenu = document.getElementById('mobileMenu');
 
     if (navToggle && mobileMenu) {
+        function closeMobileMenu(returnFocus) {
+            if (!mobileMenu.classList.contains('open')) return;
+            mobileMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            if (returnFocus) navToggle.focus();
+        }
+
         navToggle.addEventListener('click', function() {
             const isOpen = mobileMenu.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', String(isOpen));
@@ -13,10 +20,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
         mobileMenu.querySelectorAll('a').forEach(function(link) {
             link.addEventListener('click', function() {
-                mobileMenu.classList.remove('open');
-                navToggle.setAttribute('aria-expanded', 'false');
+                closeMobileMenu(false);
             });
         });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeMobileMenu(true);
+            }
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!mobileMenu.classList.contains('open')) return;
+            if (!mobileMenu.contains(event.target) && !navToggle.contains(event.target)) {
+                closeMobileMenu(false);
+            }
+        });
+
+        if (window.matchMedia) {
+            const desktopMq = window.matchMedia('(min-width: 901px)');
+            const handleResize = function(e) {
+                if (e.matches) closeMobileMenu(false);
+            };
+            if (typeof desktopMq.addEventListener === 'function') {
+                desktopMq.addEventListener('change', handleResize);
+            }
+        }
     }
 
     /* ==========================================
@@ -60,6 +89,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     card.classList.remove('hidden-card');
                     if (card.classList.contains('scroll-reveal') && !card.classList.contains('is-visible')) {
                         card.classList.add('is-visible', 'reveal-done');
+                        card.removeAttribute('data-reveal-delay');
+                    }
+                    if (accordion && accordion.dataset.openedBySearch === 'true') {
+                        accordion.open = false;
+                        delete accordion.dataset.openedBySearch;
                     }
                     items.forEach(function(item) { item.classList.remove('hidden-item'); });
                     visibleCards++;
@@ -80,8 +114,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     card.classList.remove('hidden-card');
                     if (card.classList.contains('scroll-reveal') && !card.classList.contains('is-visible')) {
                         card.classList.add('is-visible', 'reveal-done');
+                        card.removeAttribute('data-reveal-delay');
                     }
-                    if (accordion) accordion.open = true;
+                    if (accordion && !accordion.open) {
+                        accordion.open = true;
+                        accordion.dataset.openedBySearch = 'true';
+                    }
                     visibleCards++;
                     visibleProducts += matchedItemsCount;
                 } else {
@@ -105,9 +143,11 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (filterContainer) {
-            filterContainer.querySelectorAll('.filter-pill').forEach(function(btn) {
+            const filterButtons = Array.from(filterContainer.querySelectorAll('.filter-pill'));
+
+            filterButtons.forEach(function(btn) {
                 btn.addEventListener('click', function() {
-                    filterContainer.querySelectorAll('.filter-pill').forEach(function(b) {
+                    filterButtons.forEach(function(b) {
                         b.classList.remove('active');
                     });
                     btn.classList.add('active');
@@ -115,6 +155,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     applyCatalogFilter();
                 });
             });
+
+            // Leer parámetro ?categoria=... desde enlaces externos o Home
+            const params = new URLSearchParams(window.location.search);
+            const initialCategory = params.get('categoria');
+            if (initialCategory) {
+                const targetBtn = filterButtons.find(function(b) {
+                    return b.getAttribute('data-filter') === initialCategory;
+                });
+                if (targetBtn) {
+                    filterButtons.forEach(function(b) { b.classList.remove('active'); });
+                    targetBtn.classList.add('active');
+                    activeCategory = initialCategory;
+                    applyCatalogFilter();
+                }
+            }
         }
     }
 
@@ -124,6 +179,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const contactForm = document.getElementById('contactForm');
 
     if (contactForm) {
+        // Puedes reemplazar el correo por el token aleatorio de FormSubmit recibido al activar el formulario
+        const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/administracion@disyuroca.com";
+        const COOLDOWN_MS = 15000;
+        let lastSubmitTime = 0;
+
         contactForm.addEventListener('submit', function(event) {
             event.preventDefault();
 
@@ -131,6 +191,45 @@ document.addEventListener('DOMContentLoaded', function() {
             const submitBtn = document.getElementById('submitBtn');
             const formStatus = document.getElementById('formStatus');
             const originalLabel = submitBtn.textContent;
+
+            const formData = new FormData(form);
+            const formObject = Object.fromEntries(formData);
+
+            // Honeypot anti-bots: si viene relleno, abortar silenciosamente
+            if (formObject._honey && String(formObject._honey).trim() !== '') {
+                form.reset();
+                return;
+            }
+
+            // Enfriamiento básico contra envíos repetidos
+            const now = Date.now();
+            if (now - lastSubmitTime < COOLDOWN_MS) {
+                if (formStatus) {
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = "Por favor espera unos segundos antes de enviar otra solicitud.";
+                }
+                return;
+            }
+
+            // Validar que los campos obligatorios no sean solo espacios
+            const nameVal = String(formObject.Nombre_o_Empresa || '').trim();
+            const emailVal = String(formObject.Correo_Electronico || '').trim();
+            const msgVal = String(formObject.Mensaje || '').trim();
+
+            if (!nameVal || !emailVal || !msgVal) {
+                if (formStatus) {
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = "Por favor completa tu nombre, correo electrónico y mensaje sin dejar campos vacíos.";
+                }
+                return;
+            }
+
+            formObject.Nombre_o_Empresa = nameVal;
+            formObject.Correo_Electronico = emailVal;
+            formObject.Mensaje = msgVal;
+            if (formObject.Telefono) {
+                formObject.Telefono = String(formObject.Telefono).trim();
+            }
 
             submitBtn.textContent = "Enviando solicitud...";
             submitBtn.disabled = true;
@@ -140,10 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 formStatus.textContent = '';
             }
 
-            const formData = new FormData(form);
-            const formObject = Object.fromEntries(formData);
-
-            fetch("https://formsubmit.co/ajax/administracion@disyuroca.com", {
+            fetch(FORMSUBMIT_ENDPOINT, {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json',
@@ -155,7 +251,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!response.ok) throw new Error('Error de red');
                 return response.json();
             })
-            .then(function() {
+            .then(function(data) {
+                if (!data || (data.success !== true && data.success !== 'true')) {
+                    throw new Error((data && data.message) || 'Envío rechazado por el servidor');
+                }
+                lastSubmitTime = Date.now();
                 if (formStatus) {
                     formStatus.className = 'form-status success';
                     formStatus.textContent = "¡Solicitud enviada correctamente! Nos pondremos en contacto contigo a la brevedad.";
@@ -183,6 +283,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         const revealTargets = [];
+        const DELAY_BUCKETS = [0, 60, 70, 75, 80, 90, 100, 140, 150, 160, 180, 210, 240];
+
+        function bucketDelay(ms) {
+            if (ms <= 0) return 0;
+            let closest = DELAY_BUCKETS[1];
+            let minDiff = Math.abs(ms - closest);
+            for (let i = 2; i < DELAY_BUCKETS.length; i++) {
+                const diff = Math.abs(ms - DELAY_BUCKETS[i]);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = DELAY_BUCKETS[i];
+                }
+            }
+            return closest;
+        }
 
         function registerReveal(elements, options) {
             const opts = options || {};
@@ -197,14 +312,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 const revealType = alternate ? (index % 2 === 0 ? 'left' : 'right') : type;
                 const slot = rowSize > 0 ? (index % rowSize) : index;
-                const delayMs = baseDelay + (slot * stagger);
+                const delayMs = bucketDelay(baseDelay + (slot * stagger));
 
                 el.classList.add('scroll-reveal');
                 if (revealType !== 'up') {
                     el.setAttribute('data-reveal', revealType);
                 }
                 if (delayMs > 0) {
-                    el.style.setProperty('--reveal-delay', delayMs + 'ms');
+                    el.setAttribute('data-reveal-delay', String(delayMs));
                 }
                 el.dataset.revealDelayMs = String(delayMs);
                 revealTargets.push(el);
@@ -229,7 +344,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Tarjetas y listas con efecto escalonado
         registerReveal(document.querySelectorAll('.features .feature-card'), { type: 'up', stagger: 80 });
         registerReveal(document.querySelectorAll('.lines-preview-grid .line-preview-card'), { type: 'up', stagger: 80 });
-        registerReveal(document.querySelectorAll('.home-section > div[style*="text-align: center"]'), { type: 'up', baseDelay: 80 });
+        registerReveal(document.querySelectorAll('.section-cta-center'), { type: 'up', baseDelay: 80 });
         registerReveal(document.querySelectorAll('.sectors-grid .sector-card'), { alternate: true, stagger: 90, rowSize: 2 });
         registerReveal(document.querySelectorAll('#catalogGrid .product-card'), { type: 'up', stagger: 75, rowSize: 3 });
         registerReveal(document.querySelectorAll('.packaging-grid .packaging-card'), { type: 'zoom', stagger: 90 });
@@ -239,13 +354,19 @@ document.addEventListener('DOMContentLoaded', function() {
         registerReveal(document.querySelectorAll('.contact-cards-list .contact-item-card'), { type: 'up', baseDelay: 80, stagger: 75 });
         registerReveal(document.querySelectorAll('.site-footer .footer-col'), { type: 'up', stagger: 80 });
 
+        // Página de enlaces (links.html)
+        registerReveal(document.querySelectorAll('.profile-card'), { type: 'zoom', baseDelay: 0 });
+        registerReveal(document.querySelectorAll('.links-container > *'), { type: 'up', baseDelay: 60, stagger: 60 });
+        registerReveal(document.querySelectorAll('.features-grid .feature-card'), { type: 'up', stagger: 70 });
+        registerReveal(document.querySelectorAll('.linktree-footer'), { type: 'zoom', baseDelay: 60 });
+
         if (revealTargets.length > 0) {
             document.documentElement.classList.add('scroll-anim-ready');
 
             function finishReveal(el) {
                 if (el.classList.contains('reveal-done')) return;
                 el.classList.add('reveal-done');
-                el.style.removeProperty('--reveal-delay');
+                el.removeAttribute('data-reveal-delay');
             }
 
             function revealElement(el) {

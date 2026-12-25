@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
     <title>Disyuroca C.A. | Soluciones Químicas Industriales desde 2010</title>
     <meta name="description" content="Fabricantes y distribuidores de productos químicos industriales y soluciones de limpieza en Venezuela desde 2010. Calidad, servicio técnico y formulación a medida.">
+    <link rel="canonical" href="https://disyuroca.com/">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/favicon.png" />
@@ -16,9 +19,10 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://disyuroca.com/" />
     <meta property="og:title" content="Disyuroca C.A. | Soluciones Químicas Industriales desde 2010" />
     <meta property="og:description" content="Fabricantes certificados de desengrasantes, limpiadores y productos químicos para la industria en Venezuela. Calidad y Tiempo Récord." />
-    <meta property="og:image" content="images/logo-rif.png" />
+    <meta property="og:image" content="https://disyuroca.com/images/logo-rif.png" />
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -33,7 +37,7 @@
     <nav class="site-nav">
         <div class="nav-container">
             <a href="index.html" class="logo-container" aria-label="Disyuroca C.A. Inicio">
-                <img src="images/logo-transparent.png" alt="Disyuroca C.A. - Un Mundo de Calidad y en Tiempo Récord" class="logo-img">
+                <img src="images/logo-transparent.webp" alt="Disyuroca C.A. - Un Mundo de Calidad y en Tiempo Récord" class="logo-img" width="520" height="172">
             </a>
 
             <ul class="nav-links">
@@ -66,8 +70,8 @@
         <a href="nosotros.html" class="mobile-link">Nosotros</a>
         <a href="contacto.html" class="mobile-link">Contacto</a>
         <div class="mobile-menu-actions">
-            <a href="contacto.html" class="btn btn-sm" style="flex: 1;">Cotizar</a>
-            <a href="https://wa.me/584244413370?text=Hola,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20sus%20productos." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="flex: 1;">WhatsApp</a>
+            <a href="contacto.html" class="btn btn-sm">Cotizar</a>
+            <a href="https://wa.me/584244413370?text=Hola,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20sus%20productos." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp</a>
         </div>
     </div>
 
@@ -95,7 +99,7 @@
 
             <div class="hero-media">
                 <div class="hero-img-frame">
-                    <img src="images/image(1).png" alt="Tambores industriales de productos químicos Disyuroca C.A. en almacén">
+                    <img src="images/hero-warehouse.webp" alt="Tambores industriales de productos químicos Disyuroca C.A. en almacén" width="846" height="1024" fetchpriority="high">
                     <div class="hero-floating-badge">
                         <div>
                             <strong>Despacho Industrial Directo</strong>
@@ -176,29 +180,29 @@
             </div>
 
             <div class="lines-preview-grid">
-                <a href="productos.html" class="line-preview-card">
-                    <img src="images/dielctrico.png" alt="Solventes Dieléctricos" loading="lazy">
+                <a href="productos.html?categoria=dielectricos" class="line-preview-card">
+                    <img src="images/dielctrico.webp" alt="Solventes Dieléctricos" width="800" height="800" loading="lazy" decoding="async">
                     <div class="line-preview-body">
                         <h3>Solventes Dieléctricos</h3>
                         <span>6 productos · Ver línea →</span>
                     </div>
                 </a>
-                <a href="productos.html" class="line-preview-card">
-                    <img src="images/desengrasante.png" alt="Desengrasantes y Detergentes" loading="lazy">
+                <a href="productos.html?categoria=desengrasantes" class="line-preview-card">
+                    <img src="images/desengrasante.webp" alt="Desengrasantes y Detergentes" width="800" height="800" loading="lazy" decoding="async">
                     <div class="line-preview-body">
                         <h3>Desengrasantes y Detergentes</h3>
                         <span>12 productos · Ver línea →</span>
                     </div>
                 </a>
-                <a href="productos.html" class="line-preview-card">
-                    <img src="images/desoxidante.png" alt="Anticorrosivos y Desoxidantes" loading="lazy">
+                <a href="productos.html?categoria=anticorrosivos" class="line-preview-card">
+                    <img src="images/desoxidante.webp" alt="Anticorrosivos y Desoxidantes" width="800" height="447" loading="lazy" decoding="async">
                     <div class="line-preview-body">
                         <h3>Anticorrosivos y Desoxidantes</h3>
                         <span>2 productos · Ver línea →</span>
                     </div>
                 </a>
-                <a href="productos.html" class="line-preview-card">
-                    <img src="images/desinfectante.png" alt="Desinfectantes e Inhibidores" loading="lazy">
+                <a href="productos.html?categoria=desinfectantes" class="line-preview-card">
+                    <img src="images/desinfectante.webp" alt="Desinfectantes e Inhibidores" width="800" height="447" loading="lazy" decoding="async">
                     <div class="line-preview-body">
                         <h3>Desinfectantes e Inhibidores</h3>
                         <span>8 productos · Ver línea →</span>
@@ -206,7 +210,7 @@
                 </a>
             </div>
 
-            <div style="text-align: center;">
+            <div class="section-cta-center">
                 <a href="productos.html" class="btn">Explorar las 8 Líneas del Catálogo</a>
             </div>
         </section>
@@ -277,7 +281,7 @@
         <div class="footer-container">
             <div class="footer-col">
                 <div class="footer-brand-logo">
-                    <img src="images/logo-rif.png" alt="Disyuroca C.A. RIF J-29872911-2">
+                    <img src="images/logo-rif.webp" alt="Disyuroca C.A. RIF J-29872911-2" width="720" height="378" loading="lazy" decoding="async">
                 </div>
                 <p class="footer-slogan"><em>Mantener es importante y Disyuroca C.A. es su opción inteligente.</em> Fabricantes y distribuidores de soluciones químicas industriales en Venezuela desde 2010.</p>
                 <span class="footer-rif">RIF J - 29872911 - 2</span>
